@@ -123,4 +123,10 @@ export SDKMAN_DIR="$HOME/.sdkman"
 
 PATH=~/.console-ninja/.bin:$PATH
 
-source ~/.ai-shell/suggest.zsh
+# pnpm
+export PNPM_HOME="/root/.local/share/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME/bin:"*) ;;
+  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
+esac
+# pnpm end
