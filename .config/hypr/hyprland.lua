@@ -518,7 +518,7 @@ hl.window_rule({
 hl.window_rule({
     name  = "Modrinth",
     match = {
-        class = "^(modrinth-app)$",
+        class = "^(modrinth-app|ModrinthApp)$",
     },
     workspace = "6"
 })
