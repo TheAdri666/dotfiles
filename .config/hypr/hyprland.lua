@@ -52,7 +52,7 @@ local passwordManager = "keepassxc"
 
 hl.on("hyprland.start", function()
     hl.exec_cmd("hyprpaper &")
-    hl.exec_cmd("waybar &")
+    -- hl.exec_cmd("waybar &")
     hl.exec_cmd("dunst &")
     hl.exec_cmd("systemctl --user start plasma-polkit-agent &")
     hl.exec_cmd("udiskie &")
@@ -63,7 +63,7 @@ hl.on("hyprland.start", function()
     -- hl.exec_cmd(scriptsDir .. "/lock-screen-daemon.sh &")
     hl.exec_cmd(scriptsDir .. "/paula-telegram-bot.sh &")
     hl.exec_cmd(scriptsDir .. "/connect-sinks.sh &")
-    hl.exec_cmd("systemctl --user start hyprland-session.target")
+    hl.exec_cmd("systemctl --user restart hyprland-session.target")
 end)
 
 
@@ -199,11 +199,11 @@ hl.bind(mainMod .. " + " .. "PERIOD", hl.dsp.exec_cmd(emoji)) -- Open emoji pick
 hl.bind(mainMod .. " + " .. "C", hl.dsp.exec_cmd("hyprpicker -a")) -- Open color picker.
 hl.bind(mainMod .. " + " .. "A", hl.dsp.exec_cmd(audioControl)) -- Open audio control.
 hl.bind(mainMod .. " + " .. "B", hl.dsp.exec_cmd(mail)) -- Open mail client.
-hl.bind(mainMod .. " + " .. "F1", hl.dsp.exec_cmd("hyprctl dispatch focusmonitor DP-1")) -- Focus monitor 1.
-hl.bind(mainMod .. " + " .. "F2", hl.dsp.exec_cmd("hyprctl dispatch focusmonitor DP-2")) -- Focus monitor 2.
+hl.bind(mainMod .. " + " .. "F1", hl.dsp.focus({ monitor="DP-1" })) -- Focus monitor 1.
+hl.bind(mainMod .. " + " .. "F2", hl.dsp.focus({ monitor="DP-2" })) -- Focus monitor 2.
 hl.bind(mainMod .. " + " .. "L", hl.dsp.exec_cmd("wlogout -b 6")) -- Open logout menu.
-hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "F1", hl.dsp.exec_cmd("hyprctl dispatch movecurrentworkspacetomonitor DP-1")) -- Move current workspace to monitor 1.
-hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "F2", hl.dsp.exec_cmd("hyprctl dispatch movecurrentworkspacetomonitor DP-2")) -- Move current workspace to monitor 2.
+hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "F1", hl.dsp.workspace.move({ monitor="DP-1" })) -- Move current workspace to monitor 1.
+hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "F2", hl.dsp.workspace.move({ monitor="DP-2" })) -- Move current workspace to monitor 2.
 hl.bind(mainMod .. " + " .. "K", hl.dsp.exec_cmd(passwordManager)) -- Open password manager.
 hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "W", hl.dsp.exec_cmd(scriptsDir .. "/connect-sinks.sh")) -- Reconnect custom sinks.
 hl.bind(mainMod .. " + " .. "G", hl.dsp.exec_cmd(scriptsDir .. "/kill-ryujinx.sh")) -- Kill all ryujinx instances.
@@ -270,20 +270,20 @@ hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl s 10%+"), { locked
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl s 10%-"), { locked = true }) -- Decrease brightness.
 
 -- Generic key passthrough
-hl.bind("F1", hl.dsp.pass({window = "class:^(.*)$"})) -- Passthrough for F1.
-hl.bind("F2", hl.dsp.pass({window = "class:^(.*)$"})) -- Passthrough for F2.
-hl.bind("F3", hl.dsp.pass({window = "class:^(.*)$"})) -- Passthrough for F3.
-hl.bind("F4", hl.dsp.pass({window = "class:^(.*)$"})) -- Passthrough for F4.
-hl.bind("F5", hl.dsp.pass({window = "class:^(.*)$"})) -- Passthrough for F5.
-hl.bind("F6", hl.dsp.pass({window = "class:^(.*)$"})) -- Passthrough for F6.
-hl.bind("F7", hl.dsp.pass({window = "class:^(.*)$"})) -- Passthrough for F7.
-hl.bind("F8", hl.dsp.pass({window = "class:^(.*)$"})) -- Passthrough for F8.
-hl.bind("F9", hl.dsp.pass({window = "class:^(.*)$"})) -- Passthrough for F9.
-hl.bind("F10", hl.dsp.pass({window ="class:^(.*)$"})) -- Passthrough for F10.
-hl.bind("F11", hl.dsp.pass({window ="class:^(.*)$"})) -- Passthrough for F11.
-hl.bind("F12", hl.dsp.pass({window ="class:^(.*)$"})) -- Passthrough for F12.
-hl.bind("Pause", hl.dsp.pass({window = "class:^(.*)$"})) -- Passthrough for Pause.
-hl.bind("Scroll_Lock", hl.dsp.pass({window ="class:^(.*)$"})) -- Passthrough for Scroll Lock.
+-- hl.bind("F1", hl.dsp.pass({window = "class:^(.*)$"})) -- Passthrough for F1.
+-- hl.bind("F2", hl.dsp.pass({window = "class:^(.*)$"})) -- Passthrough for F2.
+-- hl.bind("F3", hl.dsp.pass({window = "class:^(.*)$"})) -- Passthrough for F3.
+-- hl.bind("F4", hl.dsp.pass({window = "class:^(.*)$"})) -- Passthrough for F4.
+-- hl.bind("F5", hl.dsp.pass({window = "class:^(.*)$"})) -- Passthrough for F5.
+-- hl.bind("F6", hl.dsp.pass({window = "class:^(.*)$"})) -- Passthrough for F6.
+-- hl.bind("F7", hl.dsp.pass({window = "class:^(.*)$"})) -- Passthrough for F7.
+-- hl.bind("F8", hl.dsp.pass({window = "class:^(.*)$"})) -- Passthrough for F8.
+-- hl.bind("F9", hl.dsp.pass({window = "class:^(.*)$"})) -- Passthrough for F9.
+-- hl.bind("F10", hl.dsp.pass({window ="class:^(.*)$"})) -- Passthrough for F10.
+-- hl.bind("F11", hl.dsp.pass({window ="class:^(.*)$"})) -- Passthrough for F11.
+-- hl.bind("F12", hl.dsp.pass({window ="class:^(.*)$"})) -- Passthrough for F12.
+-- hl.bind("Pause", hl.dsp.pass({window = "class:^(.*)$"})) -- Passthrough for Pause.
+-- hl.bind("Scroll_Lock", hl.dsp.pass({window ="class:^(.*)$"})) -- Passthrough for Scroll Lock.
 
 -- TeamSpeak passthrough
 hl.bind("F9", hl.dsp.pass({window = "class:^(TeamSpeak)$"})) -- TeamSpeak passthrough for F9.
@@ -295,6 +295,20 @@ hl.bind("Scroll_Lock", hl.dsp.pass({window = "class:^(TeamSpeak)$"})) -- TeamSpe
 
 -- Discord passthrough
 hl.bind("Pause", hl.dsp.pass({window = "class:^(discord)$"})) -- Discord passthrough for Pause.
+
+-- Minecraft passthrough
+hl.bind("F1", hl.dsp.pass({window = "class:^(Minecraft.*)$"})) -- Minecraft passthrough for F1.
+hl.bind("F2", hl.dsp.pass({window = "class:^(Minecraft.*)$"})) -- Minecraft passthrough for F2.
+hl.bind("F3", hl.dsp.pass({window = "class:^(Minecraft.*)$"})) -- Minecraft passthrough for F3.
+hl.bind("F4", hl.dsp.pass({window = "class:^(Minecraft.*)$"})) -- Minecraft passthrough for F4.
+hl.bind("F5", hl.dsp.pass({window = "class:^(Minecraft.*)$"})) -- Minecraft passthrough for F5.
+hl.bind("F6", hl.dsp.pass({window = "class:^(Minecraft.*)$"})) -- Minecraft passthrough for F6.
+hl.bind("F7", hl.dsp.pass({window = "class:^(Minecraft.*)$"})) -- Minecraft passthrough for F7.
+hl.bind("F8", hl.dsp.pass({window = "class:^(Minecraft.*)$"})) -- Minecraft passthrough for F8.
+hl.bind("F9", hl.dsp.pass({window = "class:^(Minecraft.*)$"})) -- Minecraft passthrough for F9.
+hl.bind("F10", hl.dsp.pass({window = "class:^(Minecraft.*)$"})) -- Minecraft passthrough for F10.
+hl.bind("F11", hl.dsp.pass({window = "class:^(Minecraft.*)$"})) -- Minecraft passthrough for F11.
+hl.bind("F12", hl.dsp.pass({window = "class:^(Minecraft.*)$"})) -- Minecraft passthrough for F12.
 
 
 --#############################
