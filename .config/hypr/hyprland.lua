@@ -296,21 +296,6 @@ hl.bind("Scroll_Lock", hl.dsp.pass({window = "class:^(TeamSpeak)$"})) -- TeamSpe
 -- Discord passthrough
 hl.bind("Pause", hl.dsp.pass({window = "class:^(discord)$"})) -- Discord passthrough for Pause.
 
--- Minecraft passthrough
-hl.bind("F1", hl.dsp.pass({window = "class:^(Minecraft.*)$"})) -- Minecraft passthrough for F1.
-hl.bind("F2", hl.dsp.pass({window = "class:^(Minecraft.*)$"})) -- Minecraft passthrough for F2.
-hl.bind("F3", hl.dsp.pass({window = "class:^(Minecraft.*)$"})) -- Minecraft passthrough for F3.
-hl.bind("F4", hl.dsp.pass({window = "class:^(Minecraft.*)$"})) -- Minecraft passthrough for F4.
-hl.bind("F5", hl.dsp.pass({window = "class:^(Minecraft.*)$"})) -- Minecraft passthrough for F5.
-hl.bind("F6", hl.dsp.pass({window = "class:^(Minecraft.*)$"})) -- Minecraft passthrough for F6.
-hl.bind("F7", hl.dsp.pass({window = "class:^(Minecraft.*)$"})) -- Minecraft passthrough for F7.
-hl.bind("F8", hl.dsp.pass({window = "class:^(Minecraft.*)$"})) -- Minecraft passthrough for F8.
-hl.bind("F9", hl.dsp.pass({window = "class:^(Minecraft.*)$"})) -- Minecraft passthrough for F9.
-hl.bind("F10", hl.dsp.pass({window = "class:^(Minecraft.*)$"})) -- Minecraft passthrough for F10.
-hl.bind("F11", hl.dsp.pass({window = "class:^(Minecraft.*)$"})) -- Minecraft passthrough for F11.
-hl.bind("F12", hl.dsp.pass({window = "class:^(Minecraft.*)$"})) -- Minecraft passthrough for F12.
-
-
 --#############################
 --## WINDOWS AND WORKSPACES ###
 --#############################
