@@ -21,6 +21,7 @@ while getopts ":id" opt; do
                 wpctl set-volume @DEFAULT_AUDIO_SINK@ "$new_volume"
             else
                 echo "Volume cannot exceed ${MAX_VOLUME} (100%)."
+                wpctl set-volume @DEFAULT_AUDIO_SINK@ "$MAX_VOLUME"
             fi
             ;;
         d)
@@ -31,6 +32,7 @@ while getopts ":id" opt; do
                 wpctl set-volume @DEFAULT_AUDIO_SINK@ "$new_volume"
             else
                 echo "Volume cannot go below ${MIN_VOLUME} (0%)."
+                wpctl set-volume @DEFAULT_AUDIO_SINK@ "$MIN_VOLUME"
             fi
             ;;
         \?)
