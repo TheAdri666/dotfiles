@@ -82,6 +82,7 @@
     "custom/wofi": {
         "format": "<span font-size='x-large'> </span>",
         "on-click": "wofi -Iia --show drun -W 35%",
+        "on-click-right": "swaync-client -t -sw",
         "tooltip": false
     },
     "hyprland/workspaces": {
@@ -146,14 +147,14 @@
             "car": " ",
             "default": [
                 "",
-                " ",
+      " ",
                 " "
             ]
         }
     },
     "tray": {
         "icon-size": 16,
-        "spacing": 7
+        "spacing": 7,
     },
     "clock": {
         "format": " {:%H:%M}",
