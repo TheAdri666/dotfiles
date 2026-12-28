@@ -298,6 +298,9 @@ hl.bind("Scroll_Lock", hl.dsp.pass({window = "class:^(TeamSpeak)$"})) -- TeamSpe
 -- Discord passthrough
 hl.bind("Pause", hl.dsp.pass({window = "class:^(discord)$"})) -- Discord passthrough for Pause.
 
+-- Sudachi passthrough
+hl.bind("F11", hl.dsp.pass({window = "class:^(org.sudachi_emu.sudachi)$"})) -- Sudachi passthrough for F11.
+
 --#############################
 --## WINDOWS AND WORKSPACES ###
 --#############################
@@ -323,7 +326,7 @@ hl.window_rule({
 hl.window_rule({
     name  = "Visual Studio Code",
     match = {
-        class = "^(code)$",
+        class = "^(code|com.microsoft.VSCode)$",
     },
     workspace = "2"
 })

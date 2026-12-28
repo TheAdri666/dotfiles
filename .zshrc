@@ -104,11 +104,11 @@ alias c='clear'
 alias open='xdg-open'
 alias genpw='cat /dev/urandom | tr -dc 'a-zA-Z0-9' | fold -w 16 | head -n 1'
 alias autoremove='sudo pacman -Rns $(pacman -Qtdq)'
-alias update='topgrade --skip-notify; autoremove'
+alias update='topgrade; autoremove'
 alias neofetch='neofetch | sed "/Raphael/d"'
 alias v='nvim'
 alias update-grub='grub-mkconfig -o /boot/grub/grub.cfg'
-alias scrcpy='scrcpy --prefer-text'
+alias scrcpy='scrcpy -S --prefer-text'
 alias code='code --enable-features=UseOzonePlatform --ozone-platform=wayland'
 # PS1='%B%F{red}[%F{yellow}%n%F{green}@%F{039}%m %F{129}%~%F{red}]%F{white}%% %b%f'
 PS1='%B%F{red}[%F{11}%n%F{10}@%F{039}%m %F{129}%~%F{red}]%F{white}%(!.#.$) %b%f'
@@ -130,3 +130,5 @@ case ":$PATH:" in
   *) export PATH="$PNPM_HOME/bin:$PATH" ;;
 esac
 # pnpm end
+
+alias gm=/usr/bin/gm

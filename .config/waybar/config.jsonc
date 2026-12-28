@@ -200,7 +200,7 @@
     "custom/updates": {
         "format": " {}",
         "return-type": "json",
-        "on-click": "kitty -e topgrade --skip-notify && yay -Rns $(pacman -Qtdq)",
+        "on-click": "kitty -e topgrade && yay -Rns $(pacman -Qtdq)",
         "exec-if": "which waybar-updates",
         "exec": "waybar-updates -i 6 -c 600"
     },
