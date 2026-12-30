@@ -273,8 +273,8 @@ hl.bind("CTRL + SHIFT" .. " + " .. 1, hl.dsp.exec_cmd("pactl set-default-sink su
 hl.bind("CTRL + SHIFT" .. " + " .. 2, hl.dsp.exec_cmd("pactl set-default-sink speakers-audio"), { locked = true }) -- Switch audio sink to speakers.
 
 -- Multimedia keys for volume and LCD brightness.
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("~/.config/hypr/scripts/volume-control.sh -i"), { locked = true, repeating = true }) -- Raise volume.
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("~/.config/hypr/scripts/volume-control.sh -d"), { locked = true, repeating = true }) -- Lower volume.
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true }) -- Raise volume.
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"), { locked = true, repeating = true }) -- Lower volume.
 hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), { locked = true }) -- Toggle mute.
 hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), { locked = true }) -- Toggle mic mute.
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl s 10%+"), { locked = true, repeating = true }) -- Increase brightness.

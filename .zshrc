@@ -115,7 +115,38 @@ PS1='%B%F{red}[%F{11}%n%F{10}@%F{039}%m %F{129}%~%F{red}]%F{white}%(!.#.$) %b%f'
 neofetch
 
 export LC_ALL=en_US.UTF-8
-source /usr/share/nvm/init-nvm.sh
+
+# nvm: put the default node in PATH and load nvm itself on first use.
+export NVM_DIR="${NVM_DIR:-${XDG_CONFIG_HOME:+$XDG_CONFIG_HOME/nvm}}"
+export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
+
+nvm() {
+  unfunction nvm
+  source /usr/share/nvm/init-nvm.sh
+  nvm "$@"
+}
+
+() {
+  # Keep the node version inherited from a parent shell.
+  [[ ":$PATH" == *":$NVM_DIR/versions/"* ]] && return
+
+  local version=node
+  [[ -r "$NVM_DIR/alias/default" ]] && version=$(<"$NVM_DIR/alias/default")
+
+  local -a installed
+  if [[ "$version" == (node|stable) ]]; then
+    installed=("$NVM_DIR"/versions/node/v*(N/nOn))
+  else
+    installed=("$NVM_DIR"/versions/node/v${version#v}(|.*)(N/nOn))
+  fi
+
+  # Aliases such as lts/* are resolved by nvm itself.
+  if (( $#installed )); then
+    path=("$installed[1]/bin" $path)
+  else
+    nvm use default --silent
+  fi
+}
 
 #THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
 export SDKMAN_DIR="$HOME/.sdkman"
