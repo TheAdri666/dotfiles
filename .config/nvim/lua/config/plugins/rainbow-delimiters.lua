@@ -16,6 +16,16 @@ return {
         [""] = 110,
         lua = 210,
       },
+      -- Highlight groups are defined in indent-blankline.lua.
+      highlight = {
+        "RainbowRed",
+        "RainbowOrange",
+        "RainbowYellow",
+        "RainbowGreen",
+        "RainbowCyan",
+        "RainbowBlue",
+        "RainbowViolet",
+      },
     }
   end,
 }

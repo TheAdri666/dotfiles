@@ -35,7 +35,7 @@ local messaging = "telegram-desktop"
 local mail = "thunderbird"
 local programming = "code --enable-features=UseOzonePlatform --ozone-platform=wayland"
 local emoji = "bemoji -n"
-local refreshBar = "killall waybar; waybar & disown"
+local refreshBar = "systemctl --user restart waybar"
 local audioControl = "GDK_BACKEND=x11 pavucontrol -t 3"
 local takeScreenshot = "grimblast --freeze copy area"
 local saveScreenshot = "grimblast --freeze --notify save area ~/Pictures/Screenshots/Screenshot_$(date +'%d-%m-%y_%T.png')"
@@ -120,6 +120,15 @@ hl.config({
     },
 })
 
+hl.curve("myBezier", { type = "bezier", points = { { 0.05, 0.9 }, { 0.1, 1.05 } } })
+
+hl.animation({ leaf = "windows",     enabled = true, speed = 7,  bezier = "myBezier" })
+hl.animation({ leaf = "windowsOut",  enabled = true, speed = 7,  bezier = "default", style = "popin 80%" })
+hl.animation({ leaf = "border",      enabled = true, speed = 10, bezier = "default" })
+hl.animation({ leaf = "borderangle", enabled = true, speed = 8,  bezier = "default" })
+hl.animation({ leaf = "fade",        enabled = true, speed = 7,  bezier = "default" })
+hl.animation({ leaf = "workspaces",  enabled = true, speed = 6,  bezier = "default" })
+
 hl.config({
     dwindle = {
         preserve_split = true,
@@ -188,7 +197,7 @@ hl.bind(mainMod .. " + " .. "P", hl.dsp.window.pseudo()) -- Toggle pseudotiling 
 hl.bind(mainMod .. " + " .. "W", hl.dsp.exec_cmd(browser)) -- Open browser.
 hl.bind(mainMod .. " + " .. "F", hl.dsp.window.fullscreen()) -- Toggle fullscreen of active window.
 hl.bind(mainMod .. " + " .. "I", hl.dsp.workspace.toggle_special(nil)) -- Toggle special workspace.
-hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "M", hl.dsp.window.fullscreen()) -- Toggle maximized state of active window.
+hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "M", hl.dsp.window.fullscreen({ mode = "maximized" })) -- Toggle maximized state of active window.
 hl.bind(mainMod .. " + " .. "R", hl.dsp.exec_cmd("steam")) -- Open steam.
 hl.bind(mainMod .. " + " .. "U", hl.dsp.exec_cmd(music)) -- Open music player.
 hl.bind(mainMod .. " + " .. "M", hl.dsp.exec_cmd(messaging)) -- Open messaging app.
@@ -264,12 +273,12 @@ hl.bind("CTRL + SHIFT" .. " + " .. 1, hl.dsp.exec_cmd("pactl set-default-sink su
 hl.bind("CTRL + SHIFT" .. " + " .. 2, hl.dsp.exec_cmd("pactl set-default-sink speakers-audio"), { locked = true }) -- Switch audio sink to speakers.
 
 -- Multimedia keys for volume and LCD brightness.
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("~/.config/hypr/scripts/volume-control.sh -i"), { locked = true }) -- Raise volume.
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("~/.config/hypr/scripts/volume-control.sh -d"), { locked = true }) -- Lower volume.
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("~/.config/hypr/scripts/volume-control.sh -i"), { locked = true, repeating = true }) -- Raise volume.
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("~/.config/hypr/scripts/volume-control.sh -d"), { locked = true, repeating = true }) -- Lower volume.
 hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), { locked = true }) -- Toggle mute.
 hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), { locked = true }) -- Toggle mic mute.
-hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl s 10%+"), { locked = true }) -- Increase brightness.
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl s 10%-"), { locked = true }) -- Decrease brightness.
+hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl s 10%+"), { locked = true, repeating = true }) -- Increase brightness.
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl s 10%-"), { locked = true, repeating = true }) -- Decrease brightness.
 
 -- Generic key passthrough
 -- hl.bind("F1", hl.dsp.pass({window = "class:^(.*)$"})) -- Passthrough for F1.

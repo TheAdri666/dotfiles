@@ -124,7 +124,7 @@ export SDKMAN_DIR="$HOME/.sdkman"
 PATH=~/.console-ninja/.bin:$PATH
 
 # pnpm
-export PNPM_HOME="/root/.local/share/pnpm"
+export PNPM_HOME="$HOME/.local/share/pnpm"
 case ":$PATH:" in
   *":$PNPM_HOME/bin:"*) ;;
   *) export PATH="$PNPM_HOME/bin:$PATH" ;;

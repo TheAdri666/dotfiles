@@ -57,7 +57,7 @@ return {
           maxwidth = 50,
           ellipsis_char = "...",
         }),
-        fields = { "kind", "menu" },
+        fields = { "abbr", "kind", "menu" },
         expandable_indicator = true,
       },
     })

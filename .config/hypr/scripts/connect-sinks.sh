@@ -67,14 +67,15 @@ link_if_needed() {
   local source=$1
   local sink=$2
 
-  if ! pw-link -l | grep -q "^${source} .*${sink}$"; then
-    echo "Linking $source -> $sink"
-    if ! pw-link "$source" "$sink"; then
-      echo "Failed to link $source -> $sink"
-      return 1
-    fi
-  else
+  local output
+
+  if output=$(LC_ALL=C pw-link "$source" "$sink" 2>&1); then
+    echo "Linked $source -> $sink"
+  elif [[ "$output" == *"File exists"* ]]; then
     echo "Link $source -> $sink already exists, skipping."
+  else
+    echo "Failed to link $source -> $sink: $output"
+    return 1
   fi
   return 0
 }
@@ -95,15 +96,7 @@ attempt_links() {
         continue
       fi
 
-      if ! pw-link -l | grep -q "^${source} .*${sink}$"; then
-        # Link is missing; try to create it
-        if ! pw-link "$source" "$sink"; then
-          echo "Failed to create link $source -> $sink"
-          ((failed++))
-        fi
-      else
-        echo "Link $source -> $sink already exists, skipping."
-      fi
+      link_if_needed "$source" "$sink" || ((failed++))
     done
 
     if (( failed == 0 )); then

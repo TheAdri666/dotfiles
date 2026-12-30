@@ -26,8 +26,6 @@ return {
       vim.api.nvim_set_hl(0, "RainbowViolet", { fg = "#940CEE" })
     end)
 
-    vim.g.rainbow_delimiters = { highlight = highlight }
-
     require("ibl").setup({
       indent = {
         highlight = highlight,
