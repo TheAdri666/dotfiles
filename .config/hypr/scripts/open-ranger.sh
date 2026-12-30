@@ -9,13 +9,17 @@ fi
 # Store the terminal emulator name in a variable
 TERMINAL_EMULATOR=$1
 
-# Try to open ranger in the specified terminal emulator
-$TERMINAL_EMULATOR -e ranger &
-sleep 0.1
-hyprctl dispatch movetoworkspace 9
+# Check that both programs are installed
+for program in "$TERMINAL_EMULATOR" ranger; do
+    if ! command -v "$program" > /dev/null; then
+        echo "Can't find $program. Please install it to use this feature."
+        exit 2
+    fi
+done
 
-# Check if the previous command was successful
-if [ $? -ne 0 ]; then
-    echo "Failed to open ranger with $TERMINAL_EMULATOR. Please check if the terminal emulator is installed and supports the '-e' option."
-    exit 2
+# Open ranger in workspace 9
+result=$(hyprctl dispatch "hl.dsp.exec_cmd('$TERMINAL_EMULATOR -e ranger', { workspace = '9' })")
+if [ "$result" != "ok" ]; then
+    echo "Failed to open ranger with $TERMINAL_EMULATOR: $result"
+    exit 3
 fi
