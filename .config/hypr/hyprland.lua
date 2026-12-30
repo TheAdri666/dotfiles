@@ -500,6 +500,8 @@ hl.window_rule({
   name = "Steam",
   match = {
     class = "^(steam)$",
+    -- Skip notifications, whose title can still be empty when they open.
+    title = "negative:^(notificationtoasts_.*)?$",
   },
   workspace = "6"
 })
@@ -846,7 +848,9 @@ hl.window_rule({
     class = "^(steam)$",
     title = "^(notificationtoasts_.*_desktop)$",
   },
-  no_initial_focus = true
+  no_initial_focus = true,
+  -- Bottom right corner of the current monitor.
+  move = { "monitor_w-window_w-20", "monitor_h-window_h-20" },
 })
 
 -- Tile the main Steam window.
