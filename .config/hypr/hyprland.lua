@@ -829,6 +829,9 @@ hl.window_rule({
   },
   float = true,
   pin = true,
+  -- Dropdowns have transparent margins that would show up blurred.
+  no_blur = true,
+  no_shadow = true,
 })
 
 hl.window_rule({
