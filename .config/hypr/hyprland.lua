@@ -838,8 +838,31 @@ hl.window_rule({
     title = "^(Volume Control)$",
   },
   size = { 800, 500 },
-  move = { 1100, 60 },
+  -- Top right corner of a regular window: gap (20) + border (2), and the bar (40) at the top.
+  move = { "monitor_w-window_w-22", 62 },
 })
+
+-- Close the volume control when clicking outside of it.
+local function closeVolumeControl()
+  local cursor = hl.get_cursor_pos()
+  local windows = hl.get_windows({ class = "pavucontrol" })
+  local border = 2
+
+  for _, window in ipairs(windows) do
+    local insideX = cursor.x >= window.at.x - border and cursor.x < window.at.x + window.size.x + border
+    local insideY = cursor.y >= window.at.y - border and cursor.y < window.at.y + window.size.y + border
+    if insideX and insideY then
+      return
+    end
+  end
+
+  for _, window in ipairs(windows) do
+    hl.dispatch(hl.dsp.window.close({ window = window }))
+  end
+end
+
+hl.bind("mouse:272", closeVolumeControl, { non_consuming = true }) -- Left click.
+hl.bind("mouse:273", closeVolumeControl, { non_consuming = true }) -- Right click.
 
 -- Keep Steam notification from auto-focusing.
 hl.window_rule({
