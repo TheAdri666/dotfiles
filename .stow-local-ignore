@@ -1,0 +1,20 @@
+# Not meant for the home folder
+^/sddm
+
+# Stow's default ignore list, which this file replaces
+RCS
+.+,v
+CVS
+\.\#.+
+\.cvsignore
+\.svn
+_darcs
+\.hg
+\.git
+\.gitignore
+\.gitmodules
+.+~
+\#.*\#
+^/README.*
+^/LICENSE.*
+^/COPYING

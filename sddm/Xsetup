@@ -1,0 +1,5 @@
+#!/bin/sh
+# Xsetup - run as root before the login dialog appears
+xrandr --output DP-2 --auto --output DP-1 --auto --primary --right-of DP-2
+# Centre the mouse on DP-1
+xdotool mousemove 2880 540
